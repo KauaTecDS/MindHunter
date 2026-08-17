@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MINDHUNTER | Arquivo Criminal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- INTRO -->
+    <div id="intro" class="intro">
+        <div class="intro-content">
+            <div class="classified">CLASSIFIED</div>
+
+            <h1>MINDHUNTER</h1>
+
+            <p>UNIDADE DE CIÊNCIA COMPORTAMENTAL</p>
+
+            <div class="loading">
+                <span></span>
+            </div>
+
+            <small>CARREGANDO ARQUIVOS...</small>
+        </div>
+    </div>
+<!-- EFEITO DE SANGUE -->
+
+<div class="mindhunter-bg">
+    <div class="bg-overlay"></div>
+    <div class="blood-stain blood-1"></div>
+    <div class="blood-stain blood-2"></div>
+    <div class="scan-line"></div>
+</div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-mark">M</span>
+
+            <div>
+                <strong>MINDHUNTER</strong>
+                <small>BEHAVIORAL SCIENCE UNIT</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#inicio">INÍCIO</a>
+            <a href="#personagens">ARQUIVOS</a>
+            <a href="#livros">LIVROS</a>
+            <a href="#sobre">SOBRE</a>
+        </nav>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            SISTEMA ONLINE
+        </div>
+
+    </header>
+
+
+    <!-- HERO -->
+    <main id="inicio">
+
+        <section class="hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    FBI • ARQUIVO CONFIDENCIAL • 1977
+                </span>
+
+                <h1>
+                    ENTRE NA<br>
+                    <span>MENTE</span>
+                </h1>
+
+                <p>
+                    Estude padrões comportamentais, perfis psicológicos
+                    e os casos que ajudaram a transformar a investigação criminal.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#personagens" class="btn primary">
+                        EXPLORAR ARQUIVOS
+                    </a>
+
+                    <a href="#livros" class="btn secondary">
+                        CONSULTAR LIVROS
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="case-number">
+                CASE Nº 077
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+        <section class="dashboard">
+
+            <div class="dashboard-title">
+                <span>PAINEL DE INVESTIGAÇÃO</span>
+                <small>DATABASE // CONFIDENCIAL</small>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <span class="stat-number" data-number="08">0</span>
+                    <span>PERFIS</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number" data-number="24">0</span>
+                    <span>CASOS</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number" data-number="07">0</span>
+                    <span>LIVROS</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-number" data-number="1977">0</span>
+                    <span>ANO DO PROJETO</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERSONAGENS -->
+        <section id="personagens" class="section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">ARQUIVO 01</span>
+
+                    <h2>
+                        PERFIS
+                        <span>CRIMINAIS</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Selecione um arquivo para acessar informações
+                    sobre o personagem e seus crimes.
+                </p>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-area">
+
+                <div class="search-box">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Pesquisar arquivo..."
+                    >
+                </div>
+
+                <select id="filterSelect">
+                    <option value="all">TODOS OS ARQUIVOS</option>
+                    <option value="serial">SERIAL KILLER</option>
+                    <option value="fictional">PERSONAGEM</option>
+                </select>
+
+            </div>
+
+
+            <!-- CARDS -->
+            <div id="charactersGrid" class="characters-grid"></div>
+
+        </section>
+
+
+        <!-- PROFILE PANEL -->
+        <section id="profilePanel" class="profile-panel">
+
+            <button id="closeProfile" class="close-profile">
+                ×
+            </button>
+
+            <div class="profile-image">
+                <div class="classified-stamp">
+                    CLASSIFIED
+                </div>
+
+                <div id="profileInitial">
+                    ?
+                </div>
+            </div>
+
+            <div class="profile-info">
+
+                <span class="eyebrow">
+                    ARQUIVO INDIVIDUAL
+                </span>
+
+                <h2 id="profileName">
+                    NOME
+                </h2>
+
+                <p id="profileDescription"></p>
+
+                <div class="profile-meta">
+
+                    <div>
+                        <small>STATUS</small>
+                        <strong id="profileStatus"></strong>
+                    </div>
+
+                    <div>
+                        <small>PERFIL</small>
+                        <strong id="profileType"></strong>
+                    </div>
+
+                    <div>
+                        <small>CASOS</small>
+                        <strong id="profileCases"></strong>
+                    </div>
+
+                </div>
+
+                <div class="crimes">
+
+                    <h3>CRIMES ASSOCIADOS</h3>
+
+                    <ul id="profileCrimes"></ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- USER AREA -->
+        <section class="user-section">
+
+            <div class="user-card">
+
+                <span class="eyebrow">
+                    ACESSO AO ARQUIVO
+                </span>
+
+                <h2>
+                    QUAL É O SEU
+                    <span>NOME?</span>
+                </h2>
+
+                <p>
+                    Registre seu nome no sistema para personalizar
+                    sua sessão de investigação.
+                </p>
+
+                <div class="name-form">
+
+                    <input
+                        type="text"
+                        id="userName"
+                        placeholder="Digite seu nome..."
+                        maxlength="30"
+                    >
+
+                    <button id="saveName">
+                        REGISTRAR
+                    </button>
+
+                </div>
+
+                <div id="welcomeMessage" class="welcome-message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIVROS -->
+        <section id="livros" class="section books-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">ARQUIVO 02</span>
+
+                    <h2>
+                        BIBLIOTECA
+                        <span>CRIMINAL</span>
+                    </h2>
+                </div>
+
+                <p>
+                    Obras relacionadas ao estudo do comportamento
+                    criminal e à história de investigação.
+                </p>
+
+            </div>
+
+            <div id="booksGrid" class="books-grid"></div>
+
+        </section>
+
+
+        <!-- SOBRE -->
+        <section id="sobre" class="about-section">
+
+            <div class="about-content">
+
+                <span class="eyebrow">
+                    UNIDADE DE CIÊNCIA COMPORTAMENTAL
+                </span>
+
+                <h2>
+                    ENTENDER A MENTE
+                    <span>É PARTE DA INVESTIGAÇÃO.</span>
+                </h2>
+
+                <p>
+                    Este projeto é uma experiência visual inspirada
+                    na atmosfera de Mindhunter, nos arquivos criminais
+                    e na investigação comportamental.
+                </p>
+
+                <div class="quote">
+                    "Como podemos chegar à mente de alguém
+                    que comete o impensável?"
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">
+            MINDHUNTER
+        </div>
+
+        <p>
+            ARQUIVO DIGITAL • PROJETO CONCEITUAL
+        </p>
+
+        <span>
+            © 2026 Behavioral Science Unit
+        </span>
+<!-- =====================================================
+     NOVA SEÇÃO — SOBRE MINDHUNTER
+     ===================================================== -->
+
+<section class="mindhunter-intro" id="sobre-mindhunter">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">ARQUIVO 03</span>
+
+            <h2>
+                O QUE É
+                <span>MINDHUNTER?</span>
+            </h2>
+        </div>
+
+        <p>
+            Uma investigação sobre comportamento, padrões
+            e a mente por trás de crimes violentos.
+        </p>
+
+    </div>
+
+
+    <div class="mindhunter-grid">
+
+        <article class="info-card large">
+
+            <span class="info-number">01</span>
+
+            <h3>
+                A SÉRIE
+            </h3>
+
+            <p>
+                Mindhunter é uma série de drama criminal que acompanha
+                agentes do FBI envolvidos no desenvolvimento de novas
+                formas de compreender criminosos violentos.
+            </p>
+
+            <p>
+                Em vez de investigar apenas as evidências deixadas
+                em uma cena de crime, os investigadores começam a
+                estudar o comportamento, os pensamentos, os padrões
+                e as motivações dos criminosos.
+            </p>
+
+        </article>
+
+
+        <article class="info-card">
+
+            <span class="info-number">02</span>
+
+            <h3>
+                A MENTE
+            </h3>
+
+            <p>
+                O conceito central da obra é tentar compreender
+                como determinados criminosos pensam e quais padrões
+                podem aparecer em diferentes crimes.
+            </p>
+
+        </article>
+
+
+        <article class="info-card">
+
+            <span class="info-number">03</span>
+
+            <h3>
+                AS ENTREVISTAS
+            </h3>
+
+            <p>
+                Os agentes entrevistam criminosos condenados para
+                compreender suas histórias, comportamentos e
+                motivações.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CIÊNCIA COMPORTAMENTAL
+     ===================================================== -->
+
+<section class="behavior-section">
+
+    <div class="behavior-content">
+
+        <span class="eyebrow">
+            BEHAVIORAL SCIENCE UNIT
+        </span>
+
+        <h2>
+            INVESTIGAR
+            <span>COMPORTAMENTOS.</span>
+        </h2>
+
+        <p>
+            O estudo do comportamento criminal procura identificar
+            padrões que possam auxiliar investigadores a compreender
+            determinados tipos de crimes.
+        </p>
+
+    </div>
+
+
+    <div class="behavior-points">
+
+        <div class="behavior-point">
+            <span>01</span>
+
+            <h3>
+                OBSERVAR
+            </h3>
+
+            <p>
+                Analisar comportamentos, padrões e informações
+                relacionadas ao caso.
+            </p>
+        </div>
+
+
+        <div class="behavior-point">
+            <span>02</span>
+
+            <h3>
+                ENTREVISTAR
+            </h3>
+
+            <p>
+                Conversar com criminosos para tentar compreender
+                suas experiências e motivações.
+            </p>
+        </div>
+
+
+        <div class="behavior-point">
+            <span>03</span>
+
+            <h3>
+                COMPARAR
+            </h3>
+
+            <p>
+                Comparar diferentes casos procurando características
+                e padrões recorrentes.
+            </p>
+        </div>
+
+
+        <div class="behavior-point">
+            <span>04</span>
+
+            <h3>
+                ANALISAR
+            </h3>
+
+            <p>
+                Transformar informações em hipóteses que possam
+                auxiliar uma investigação.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COMO FUNCIONAVAM AS ENTREVISTAS
+     ===================================================== -->
+
+<section class="interview-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                ARQUIVO 04
+            </span>
+
+            <h2>
+                A ARTE DA
+                <span>ENTREVISTA</span>
+            </h2>
+
+        </div>
+
+        <p>
+            Mais do que fazer perguntas, os investigadores
+            buscavam compreender o comportamento.
+        </p>
+
+    </div>
+
+
+    <div class="interview-layout">
+
+        <div class="interview-visual">
+
+            <div class="tape">
+
+                <div class="tape-reel left"></div>
+                <div class="tape-reel right"></div>
+
+                <span>
+                    FBI
+                </span>
+
+                <small>
+                    INTERVIEW RECORD
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="interview-text">
+
+            <div class="interview-step">
+
+                <span>01</span>
+
+                <div>
+                    <h3>
+                        PREPARAÇÃO
+                    </h3>
+
+                    <p>
+                        Antes da conversa, os investigadores reuniam
+                        informações sobre o histórico do entrevistado.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="interview-step">
+
+                <span>02</span>
+
+                <div>
+                    <h3>
+                        CONVERSA
+                    </h3>
+
+                    <p>
+                        As entrevistas procuravam criar um ambiente
+                        no qual o entrevistado pudesse falar sobre
+                        sua trajetória e seus pensamentos.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="interview-step">
+
+                <span>03</span>
+
+                <div>
+                    <h3>
+                        ANÁLISE
+                    </h3>
+
+                    <p>
+                        Depois das entrevistas, as informações eram
+                        analisadas e comparadas com outros casos.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SOBRE A PRODUÇÃO
+     ===================================================== -->
+
+<section class="series-section">
+
+    <div class="series-content">
+
+        <span class="eyebrow">
+            TELEVISION ARCHIVE
+        </span>
+
+        <h2>
+            POR TRÁS DE
+            <span>MINDHUNTER</span>
+        </h2>
+
+        <p>
+            A série foi criada por Joe Penhall e produzida com
+            forte participação de David Fincher, conhecido por
+            seu trabalho em produções de investigação e suspense.
+        </p>
+
+        <p>
+            A história é ambientada principalmente no final dos
+            anos 1970 e acompanha o surgimento de novas ideias
+            dentro do FBI para estudar criminosos violentos.
+        </p>
+
+    </div>
+
+
+    <div class="series-facts">
+
+        <div>
+            <strong>1970s</strong>
+            <span>PERÍODO PRINCIPAL</span>
+        </div>
+
+        <div>
+            <strong>FBI</strong>
+            <span>UNIDADE DE INVESTIGAÇÃO</span>
+        </div>
+
+        <div>
+            <strong>2</strong>
+            <span>TEMPORADAS</span>
+        </div>
+
+        <div>
+            <strong>2017</strong>
+            <span>ESTREIA</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     LINHA DO TEMPO
+     ===================================================== -->
+
+<section class="timeline-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                ARQUIVO 05
+            </span>
+
+            <h2>
+                LINHA DO
+                <span>TEMPO</span>
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <span class="timeline-year">
+                1970s
+            </span>
+
+            <div class="timeline-line"></div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    UMA NOVA FORMA DE PENSAR
+                </h3>
+
+                <p>
+                    Investigadores começam a buscar novas maneiras
+                    de compreender crimes violentos e seus autores.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <span class="timeline-year">
+                1977
+            </span>
+
+            <div class="timeline-line"></div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    ENTREVISTAS
+                </h3>
+
+                <p>
+                    Entrevistas com criminosos condenados passam
+                    a fazer parte da pesquisa comportamental.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <span class="timeline-year">
+                1980s
+            </span>
+
+            <div class="timeline-line"></div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    PROFILING
+                </h3>
+
+                <p>
+                    Técnicas de análise comportamental continuam
+                    sendo desenvolvidas e utilizadas em investigações.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item">
+
+            <span class="timeline-year">
+                2017
+            </span>
+
+            <div class="timeline-line"></div>
+
+            <div class="timeline-content">
+
+                <h3>
+                    MINDHUNTER
+                </h3>
+
+                <p>
+                    A história chega à televisão apresentando uma
+                    versão dramatizada desse período da investigação
+                    comportamental.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     BIBLIOTECA EXPANDIDA
+     ===================================================== -->
+
+<section class="library-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                ARQUIVO 06
+            </span>
+
+            <h2>
+                BIBLIOTECA
+                <span>MINDHUNTER</span>
+            </h2>
+
+        </div>
+
+        <p>
+            Livros e obras relacionadas ao estudo de crimes,
+            comportamento criminal e investigação.
+        </p>
+
+    </div>
+
+
+    <div class="library-grid">
+
+
+        <!-- LIVRO 01 -->
+
+        <article class="library-book">
+
+            <div class="book-header">
+
+                <span>
+                    BOOK 001
+                </span>
+
+                <strong>
+                    MH
+                </strong>
+
+            </div>
+
+            <h3>
+                Mindhunter
+            </h3>
+
+            <h4>
+                John E. Douglas & Mark Olshaker
+            </h4>
+
+            <p>
+                A obra apresenta experiências de John E. Douglas
+                durante sua carreira no FBI e sua participação
+                no desenvolvimento da investigação criminal
+                comportamental.
+            </p>
+
+            <p>
+                O livro aborda entrevistas, casos e experiências
+                profissionais que ajudaram a formar novas maneiras
+                de pensar sobre criminosos violentos.
+            </p>
+
+            <div class="book-label">
+                OBRA PRINCIPAL
+            </div>
+
+        </article>
+
+
+        <!-- LIVRO 02 -->
+
+        <article class="library-book">
+
+            <div class="book-header">
+
+                <span>
+                    BOOK 002
+                </span>
+
+                <strong>
+                    MH
+                </strong>
+
+            </div>
+
+            <h3>
+                The Anatomy of Motive
+            </h3>
+
+            <h4>
+                John E. Douglas & Mark Olshaker
+            </h4>
+
+            <p>
+                A obra investiga os motivos que podem estar por trás
+                de diferentes crimes e comportamentos criminosos.
+            </p>
+
+            <p>
+                O foco está na tentativa de compreender por que
+                determinadas pessoas cometem determinados tipos
+                de crimes.
+            </p>
+
+            <div class="book-label">
+                MOTIVAÇÃO
+            </div>
+
+        </article>
+
+
+        <!-- LIVRO 03 -->
+
+        <article class="library-book">
+
+            <div class="book-header">
+
+                <span>
+                    BOOK 003
+                </span>
+
+                <strong>
+                    MH
+                </strong>
+
+            </div>
+
+            <h3>
+                Whoever Fights Monsters
+            </h3>
+
+            <h4>
+                Robert K. Ressler & Tom Shachtman
+            </h4>
+
+            <p>
+                Robert Ressler relata experiências envolvendo
+                criminosos violentos e entrevistas realizadas
+                durante sua carreira.
+            </p>
+
+            <p>
+                A obra também aborda o desenvolvimento de conceitos
+                relacionados ao estudo de assassinos em série.
+            </p>
+
+            <div class="book-label">
+                PERFILING
+            </div>
+
+        </article>
+
+
+        <!-- LIVRO 04 -->
+
+        <article class="library-book">
+
+            <div class="book-header">
+
+                <span>
+                    BOOK 004
+                </span>
+
+                <strong>
+                    MH
+                </strong>
+
+            </div>
+
+            <h3>
+                Journey Into Darkness
+            </h3>
+
+            <h4>
+                John E. Douglas & Mark Olshaker
+            </h4>
+
+            <p>
+                A obra reúne análises de casos e experiências
+                relacionadas à investigação de criminosos violentos.
+            </p>
+
+            <p>
+                O livro busca apresentar como investigadores podem
+                analisar padrões de comportamento para compreender
+                determinados crimes.
+            </p>
+
+            <div class="book-label">
+                CASOS
+            </div>
+
+        </article>
+
+
+        <!-- LIVRO 05 -->
+
+        <article class="library-book">
+
+            <div class="book-header">
+
+                <span>
+                    BOOK 005
+                </span>
+
+                <strong>
+                    MH
+                </strong>
+
+            </div>
+
+            <h3>
+                Sexual Homicide
+            </h3>
+
+            <h4>
+                Robert K. Ressler e colaboradores
+            </h4>
+
+            <p>
+                Um estudo sobre homicídios de natureza sexual,
+                desenvolvido a partir de pesquisas e análises
+                realizadas por investigadores.
+            </p>
+
+            <p>
+                A obra procura identificar padrões e características
+                úteis para a compreensão desses crimes.
+            </p>
+
+            <div class="book-label">
+                ESTUDO
+            </div>
+
+        </article>
+
+
+        <!-- LIVRO 06 -->
+
+        <article class="library-book">
+
+            <div class="book-header">
+
+                <span>
+                    BOOK 006
+                </span>
+
+                <strong>
+                    MH
+                </strong>
+
+            </div>
+
+            <h3>
+                Crime Classification Manual
+            </h3>
+
+            <h4>
+                Douglas, Burgess & Burgess
+            </h4>
+
+            <p>
+                Material voltado à classificação de crimes violentos
+                e à organização de informações utilizadas na análise
+                criminal.
+            </p>
+
+            <p>
+                A obra apresenta categorias e estruturas utilizadas
+                para estudar diferentes tipos de crimes.
+            </p>
+
+            <div class="book-label">
+                CLASSIFICAÇÃO
+            </div>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     GLOSSÁRIO
+     ===================================================== -->
+
+<section class="glossary-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="eyebrow">
+                ARQUIVO 07
+            </span>
+
+            <h2>
+                GLOSSÁRIO
+                <span>CRIMINAL</span>
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="glossary-grid">
+
+        <article>
+
+            <span>
+                01
+            </span>
+
+            <h3>
+                PROFILING
+            </h3>
+
+            <p>
+                Análise de características comportamentais que
+                pode auxiliar na formulação de hipóteses sobre
+                um criminoso.
+            </p>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                02
+            </span>
+
+            <h3>
+                PADRÃO
+            </h3>
+
+            <p>
+                Características ou comportamentos que aparecem
+                repetidamente em diferentes eventos.
+            </p>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                03
+            </span>
+
+            <h3>
+                MOTIVAÇÃO
+            </h3>
+
+            <p>
+                Razões ou fatores associados ao comportamento
+                de uma pessoa em determinado contexto.
+            </p>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                04
+            </span>
+
+            <h3>
+                VÍTIMA
+            </h3>
+
+            <p>
+                Pessoa que sofreu diretamente as consequências
+                de determinado crime.
+            </p>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                05
+            </span>
+
+            <h3>
+                CENA DO CRIME
+            </h3>
+
+            <p>
+                Local e conjunto de evidências relacionados
+                à ocorrência investigada.
+            </p>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                06
+            </span>
+
+            <h3>
+                COMPORTAMENTO
+            </h3>
+
+            <p>
+                Ações e padrões observáveis que podem ser
+                analisados durante uma investigação.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CURIOSIDADES
+     ===================================================== -->
+
+<section class="facts-section">
+
+    <div class="facts-content">
+
+        <span class="eyebrow">
+            ARQUIVO 08
+        </span>
+
+        <h2>
+            VOCÊ
+            <span>SABIA?</span>
+        </h2>
+
+    </div>
+
+
+    <div class="facts-list">
+
+        <div class="fact">
+
+            <span>
+                01
+            </span>
+
+            <p>
+                A série mistura personagens fictícios com
+                criminosos reais.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <span>
+                02
+            </span>
+
+            <p>
+                Muitas das entrevistas apresentadas na série
+                são inspiradas em entrevistas reais.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <span>
+                03
+            </span>
+
+            <p>
+                O trabalho dos investigadores ajudou a popularizar
+                a ideia de estudar padrões comportamentais em
+                investigações criminais.
+            </p>
+
+        </div>
+
+
+        <div class="fact">
+
+            <span>
+                04
+            </span>
+
+            <p>
+                A atmosfera visual da série utiliza uma estética
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
